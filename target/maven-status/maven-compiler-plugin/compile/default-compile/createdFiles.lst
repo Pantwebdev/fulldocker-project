@@ -1,0 +1,9 @@
+com\acme\bookmanagement\BookManagementApplication.class
+com\acme\bookmanagement\book\BookRepository.class
+com\acme\bookmanagement\book\BookRequest.class
+com\acme\bookmanagement\book\BookService.class
+com\acme\bookmanagement\book\Book.class
+com\acme\bookmanagement\common\ConflictException.class
+com\acme\bookmanagement\common\ApiExceptionHandler.class
+com\acme\bookmanagement\book\BookController.class
+com\acme\bookmanagement\common\ResourceNotFoundException.class
