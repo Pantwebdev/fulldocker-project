@@ -1,5 +1,9 @@
-FROM openjdk:11-jre-slim
+FROM java:11-jre-slim
+
 WORKDIR /app
-COPY target/book-management.jar /app/
+
+COPY target/myapp.jar /app/myapp.jar
+
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "book-management.jar"]
+
+ENTRYPOINT ["java", "-jar", "myapp.jar"]
