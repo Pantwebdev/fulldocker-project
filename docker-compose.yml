@@ -1,0 +1,47 @@
+
+services:
+  app:
+    build: .
+    container_name: book-management-app
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - app-network
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+    
+  mysql:
+    image: mysql:5.7
+    container_name: book-management-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+        - "3306:3306"
+    networks:
+        - app-network
+    volumes:
+        - mysql-data:/var/lib/mysql
+
+networks:
+  app-network:
+volumes:
+  mysql-data:
+  
